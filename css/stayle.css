@@ -902,6 +902,7 @@ display: block;
 .skils .container .rang .cont-rang span{
   position: absolute;
   background-color: #1787e0;
+  transition: 1s ease all;
 }
 
 

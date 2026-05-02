@@ -51,34 +51,73 @@ li.forEach(i => {
 });
 
 //counter*******************************************************
+let sectionskils = document.getElementById("skills")
+let skilsspans = document.querySelectorAll(".cont-rang span")
+let nums = document.querySelectorAll("span.number");
+let section = document.getElementById("stats");
+let started = false;
 
-let nums = document.querySelectorAll("span.number")
+const observer = new IntersectionObserver((entries) => {
 
-let section = document.getElementById("stats")
-let started = false
+  entries.forEach(entry => {
 
+    // 🟣 stats (counter)
+    if (entry.target.id === "stats" && entry.isIntersecting) {
 
+      if (!started) {
+        nums.forEach((num) => startCount(num));
+        started = true;
+      }
 
-
-window.onscroll = function(){
-  if(window.scrollY >= section.offsetTop){
-    if(!started){
-      nums.forEach((num)=> satrtCount(num))
     }
-    started = true
-  }
-}
 
-function satrtCount(e){
+    // 🔵 skills
+    if (entry.target.id === "skills" && entry.isIntersecting) {
 
-  let num = e.dataset.num
- let counter = setInterval(()=>{
-e.textContent++ ;
-if(e.textContent === num){
-  clearInterval(counter)
-}
- } ,2000/num )
+      skilsspans.forEach((span) => {
+        span.style.width = span.dataset.width;
+      });
 
+    }
+
+  });
+
+}, {
+  threshold: 0.3
+});
+observer.observe(section);
+observer.observe(sectionskils);
+
+function startCount(e) {
+  let target = Number(e.dataset.num);
+
+  let counter = setInterval(() => {
+    let current = Number(e.textContent);
+    e.textContent = current + 1;
+
+    if (current + 1 === target) {
+      clearInterval(counter);
+    }
+  }, 20);
 }
 // *******************************************************conter gold
 // satrtCount(document.querySelectorAll("span.number")[0])
+
+// /skilss progrres
+
+
+// let sectionskils = document.getElementById("skills")
+// let skilsspans = document.querySelectorAll(".cont-rang span")
+
+
+
+// window.onscroll = function(){
+// if(window.scrollY >= sectionskils.offsetTop -300){
+//      skilsspans.forEach((span)=>{
+//       span.style.width = span.dataset.width;
+//      })
+// }
+// }
+
+
+///skilss progrres
