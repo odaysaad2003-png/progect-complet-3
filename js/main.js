@@ -50,3 +50,35 @@ li.forEach(i => {
   };
 });
 
+//counter*******************************************************
+
+let nums = document.querySelectorAll("span.number")
+
+let section = document.getElementById("stats")
+let started = false
+
+
+
+
+window.onscroll = function(){
+  if(window.scrollY >= section.offsetTop){
+    if(!started){
+      nums.forEach((num)=> satrtCount(num))
+    }
+    started = true
+  }
+}
+
+function satrtCount(e){
+
+  let num = e.dataset.num
+ let counter = setInterval(()=>{
+e.textContent++ ;
+if(e.textContent === num){
+  clearInterval(counter)
+}
+ } ,2000/num )
+
+}
+// *******************************************************conter gold
+// satrtCount(document.querySelectorAll("span.number")[0])
