@@ -121,3 +121,9 @@ function startCount(e) {
 
 
 ///skilss progrres
+
+
+// date count  event section
+
+
+

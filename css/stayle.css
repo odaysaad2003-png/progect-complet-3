@@ -1007,6 +1007,40 @@ color: #777;
   padding-top: var(--main-padding-top);
 }
 
+.time {
+    display: flex;
+    align-items: center;
+    margin: 20px auto;
+    gap: 10px;
+    justify-content: center;
+}
+
+ .unit {
+    border: 1px solid #d4d4d4;
+    border-radius: 6px;
+    text-align: center;
+    width: 75px;
+    transition: 0.4s ease all;
+}
+.time .unit span {
+    display: block;
+    transition: 0.4s all ease;
+}
+
+ .time .unit span:first-child {
+    font-size: 35px;
+    padding: 15px;
+    color: rgb(85, 85, 222);
+    font-weight: bold;
+}
+ .time .unit span:last-child {
+    padding: 8px 10px;
+    font-size: 13px;
+    border-top: 1px solid #d4d4d4;
+    transition: 0.4s;
+}
+
+
 .event .container{
   display: flex;
   align-items: center;
